@@ -1,0 +1,24 @@
+services:
+
+  web:
+    build: .
+    container_name: web-container
+
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+      - "2222:22"
+
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-container
+
+    environment:
+      MYSQL_ROOT_PASSWORD: Hello@123
+      MYSQL_DATABASE: B-Bunarith_Soksim-db
+
+    ports:
+      - "3307:3306"
